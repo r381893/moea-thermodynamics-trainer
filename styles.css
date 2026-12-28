@@ -953,6 +953,162 @@ body.light .filter-btn.active {
   cursor: pointer;
 }
 
+/* Visual Problem Player & Step Formula Cards */
+.problem-vis-box {
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0 14px;
+}
+
+.problem-vis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.vis-stage-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vis-stage-btn {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.15s ease;
+}
+
+.vis-stage-btn:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.vis-stage-btn.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  color: var(--text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.visual-steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vstep-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.vstep-num {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.vstep-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.essay-prompt-rich {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  padding: 14px;
+  border-radius: 0 10px 10px 0;
+  font-size: 13.5px;
+  margin: 10px 0 14px;
+}
+
+.essay-prompt-intro {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.essay-subq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.essay-subq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.subq-pill {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.illus-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.illus-banner img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.illus-caption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .vis-stage-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Steam Table */
 .data-table-wrap {
   overflow-x: auto;

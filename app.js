@@ -156,6 +156,7 @@
       mockInterval = null;
     }
     if (window.ThermoSimulators) window.ThermoSimulators.stopAnimLoop();
+    if (window.ProblemVisuals) window.ProblemVisuals.clearVisualTimers();
     if (window.ThermoVoice && opts.keepVoice !== true) window.ThermoVoice.stop();
 
     currentView = view;
@@ -328,6 +329,7 @@
     const doneInfo = state.completedDays[String(d.day)];
     const essay = getEssayById(d.essayId);
     const mcqs = (d.quizIds || []).map(getMcqById).filter(Boolean);
+    const illus = window.ProblemVisuals ? window.ProblemVisuals.getPhaseIllustration(d) : null;
 
     root.innerHTML = `
       <div class="schedule-toolbar">
@@ -362,7 +364,19 @@
       </div>
 
       <!-- Embedded Interactive Simulator for Today's Topic -->
-      <div style="margin-bottom:18px;" id="lessonSimMount"></div>
+      <div style="margin-bottom:16px;" id="lessonSimMount"></div>
+
+      ${illus ? `
+        <div class="illus-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13.5px;color:var(--primary);">${illus.caption}</strong>
+            <button class="btn xs" id="toggleIllusBtn">收合插畫</button>
+          </div>
+          <div id="illusImgWrap">
+            <img src="${illus.src}" alt="${illus.caption}" loading="lazy" />
+          </div>
+        </div>
+      ` : ""}
 
       <div class="lesson-layout">
         <!-- Left Column: 10-min Core Concepts, Formulas, Worked Example -->
@@ -387,9 +401,19 @@
               <div class="callout" style="margin-top:6px;">
                 <strong>【題目】</strong>${d.workedExample.problem}
               </div>
-              <div style="font-size:13.5px;white-space:pre-line;background:var(--surface-2);padding:12px 14px;border-radius:10px;border:1px solid var(--border);">${d.workedExample.solution}</div>
+              <div class="sim-canvas-wrap" style="margin:10px 0;">
+                ${window.ProblemVisuals.getWorkedExampleDiagramSVG(d.day)}
+              </div>
+              ${window.ProblemVisuals.formatSolutionAsCards(d.workedExample.solution)}
             </div>
-          ` : ""}
+          ` : `
+            <div class="card">
+              <h3>🧭 本單元標準三步破題視覺流程</h3>
+              <div class="sim-canvas-wrap">
+                ${window.ProblemVisuals.getWorkedExampleDiagramSVG(d.day)}
+              </div>
+            </div>
+          `}
 
           ${essay ? `
             <div class="card">
@@ -399,7 +423,8 @@
               </div>
               <div style="font-weight:700;font-size:15px;margin-bottom:6px;">${essay.title}</div>
               <div class="callout warn" style="font-size:12.5px;"><strong>🎯 審題雷達：</strong>${essay.radar}</div>
-              <div class="essay-prompt">${essay.prompt}</div>
+              <div id="lessonEssayVisMount"></div>
+              ${window.ProblemVisuals.formatEssayPromptHTML(essay.prompt)}
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn sm primary" id="toggleLessonEssaySol">📖 展開四步驟標準申論擬答＆自評表</button>
                 <button class="btn sm" id="goFullEssayBankBtn">前往申論題庫看更多 →</button>
@@ -439,8 +464,21 @@
       </div>
     `;
 
-    // Mount embedded simulator
+    // Mount embedded simulator & essay problem visualizer
     window.ThermoSimulators.mountSimulator(root.querySelector("#lessonSimMount"), d.simId);
+    if (essay && window.ProblemVisuals) {
+      const visEl = root.querySelector("#lessonEssayVisMount");
+      if (visEl) window.ProblemVisuals.mountEssayVisualizer(visEl, essay.id);
+    }
+    const toggleIllusBtn = root.querySelector("#toggleIllusBtn");
+    if (toggleIllusBtn) {
+      toggleIllusBtn.addEventListener("click", () => {
+        const wrap = root.querySelector("#illusImgWrap");
+        const hidden = wrap.style.display === "none";
+        wrap.style.display = hidden ? "block" : "none";
+        toggleIllusBtn.textContent = hidden ? "收合插畫" : "展開插畫";
+      });
+    }
 
     // Controls
     root.querySelector("#prevDayBtn").addEventListener("click", () => {
@@ -719,6 +757,7 @@
 
     function drawList() {
       const mount = root.querySelector("#essayCardsMount");
+      if (window.ProblemVisuals) window.ProblemVisuals.clearVisualTimers(mount);
       const kw = essaySearch.trim().toLowerCase();
       const filtered = essays.filter(e => {
         if (essayFilter !== "all" && String(e.phase) !== essayFilter) return false;
@@ -737,7 +776,8 @@
             </div>
             <h3 style="font-size:17.5px;margin:4px 0 8px;">${e.title}</h3>
             <div class="callout warn" style="font-size:13px;"><strong>🎯 考場審題雷達：</strong>${e.radar}</div>
-            <div class="essay-prompt">${e.prompt}</div>
+            <div data-essay-vis="${e.id}"></div>
+            ${window.ProblemVisuals.formatEssayPromptHTML(e.prompt)}
             <button class="btn sm primary" data-toggle-sol="${e.id}">📖 展開／收合四步驟標準申論擬答＆配分檢核</button>
             <div id="sol_${e.id}" style="display:none;margin-top:12px;">
               ${renderEssayStepsAndRubricHTML(e)}
@@ -745,6 +785,10 @@
           </div>
         `;
       }).join("") || `<div class="card">沒有符合搜尋條件的申論題。</div>`;
+
+      mount.querySelectorAll("[data-essay-vis]").forEach(el => {
+        window.ProblemVisuals.mountEssayVisualizer(el, el.dataset.essayVis);
+      });
 
       mount.querySelectorAll("[data-toggle-sol]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1020,8 +1064,9 @@
               <span class="badge primary">第 ${i + 1} 題（25 分）</span>
               <span class="badge warning">${e.title}</span>
             </div>
-            <div class="essay-prompt" style="background:var(--surface);">${e.prompt}</div>
+            ${window.ProblemVisuals.formatEssayPromptHTML(e.prompt)}
             <div class="mock-essay-sol" style="display:none;margin-top:12px;">
+              <div data-mock-vis="${e.id}"></div>
               ${renderEssayStepsAndRubricHTML(e)}
             </div>
           </div>
@@ -1035,6 +1080,9 @@
     function revealEssayGrading() {
       if (mockInterval) { clearInterval(mockInterval); mockInterval = null; }
       arena.querySelectorAll(".mock-essay-sol").forEach(el => { el.style.display = "block"; });
+      arena.querySelectorAll("[data-mock-vis]").forEach(el => {
+        window.ProblemVisuals.mountEssayVisualizer(el, el.dataset.mockVis);
+      });
       bindRubricCheckboxes(arena);
       arena.querySelector("#finishEssayMockBtn").style.display = "none";
       arena.querySelector("#essayMockSummary").innerHTML = `
