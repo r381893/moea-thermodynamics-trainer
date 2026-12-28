@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="layout">
@@ -39,7 +39,8 @@
           <span class="badge warning">6模組</span>
         </button>
         <button class="nav-btn" data-view="toolkit">
-          <span>🧮 蒸汽表＆內插工具</span>
+          <span>📚 九大物性表＆內插</span>
+          <span class="badge accent">A1~A27</span>
         </button>
         <button class="nav-btn" data-view="essays">
           <span>🏛️ 國營歷屆申論題庫</span>
@@ -75,6 +76,7 @@
           <h2 id="viewTitle">學習總覽</h2>
         </div>
         <div class="topbar-actions">
+          <button class="btn sm accent" id="quickTableBtn" title="不離開目前題目，直接彈出全套熱力學物性表與內插器">📘 隨身查表</button>
           <button class="btn sm" id="voiceStopGlobalBtn" style="display:none;" title="停止目前語音朗讀">⏹️ 停止語音</button>
           <button class="btn sm" id="exportProgressBtn" title="下載學習進度 JSON 備份檔">💾 匯出進度</button>
           <button class="btn sm" id="importProgressBtn" title="從 JSON 備份檔還原學習進度">📥 匯入進度</button>
@@ -100,14 +102,15 @@
     </main>
   </div>
 
-  <script src="data/updates_log.js?v=1"></script>
-  <script src="data/exam_bank.js?v=1"></script>
-  <script src="data/deep_lessons.js?v=1"></script>
-  <script src="data/curriculum.js?v=1"></script>
-  <script src="components/voice.js?v=2"></script>
-  <script src="components/steam_toolkit.js?v=2"></script>
-  <script src="components/simulators.js?v=2"></script>
-  <script src="components/problem_visuals.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data/updates_log.js?v=3"></script>
+  <script src="data/thermo_tables.js?v=3"></script>
+  <script src="data/exam_bank.js?v=3"></script>
+  <script src="data/deep_lessons.js?v=3"></script>
+  <script src="data/curriculum.js?v=3"></script>
+  <script src="components/voice.js?v=3"></script>
+  <script src="components/steam_toolkit.js?v=3"></script>
+  <script src="components/simulators.js?v=3"></script>
+  <script src="components/problem_visuals.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

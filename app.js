@@ -144,7 +144,7 @@
     lesson: "📖 今日 10-15-5 微課堂",
     schedule: "📅 50 週 / 250 堂年度完整課表",
     lab: "🎬 熱力學與熱機學互動實驗室",
-    toolkit: "🧮 蒸汽表查表、線性內插＆考場 SI 防呆工具箱",
+    toolkit: "📚 熱力學九大物性表（表 A-1 ~ A-27）＆智慧自動內插中心",
     essays: "🏛️ 經濟部國營聯招（台電／中油／台水）歷屆申論題庫",
     mistakes: "📝 自動錯題本",
     mock: "🏆 國營機械專B 雙模式限時模擬考"
@@ -1128,6 +1128,13 @@
     if (mobileBtn) {
       mobileBtn.addEventListener("click", () => {
         document.getElementById("sidebar").classList.toggle("open");
+      });
+    }
+
+    const quickTableBtn = document.getElementById("quickTableBtn");
+    if (quickTableBtn) {
+      quickTableBtn.addEventListener("click", () => {
+        if (window.SteamToolkit) window.SteamToolkit.openModal();
       });
     }
 
