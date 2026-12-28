@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>經濟部國營機械專B｜熱力學與熱機學 250 堂一年期自學系統</title>
+  <meta name="description" content="專為經濟部國營事業聯招（台電／中油／台水／台糖）機械類專B設計的一年期 250 堂熱力學與熱機學互動自學網站，內建 P-v/T-s 循環模擬器、蒸汽表線性內插工具、台灣中文語音講解與歷屆申論題庫。" />
+  <!-- KaTeX for crisp thermodynamics formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">MOEA 機械類 專B</div>
+        <h1>⚡ 國營熱力學基地</h1>
+        <p>台電／中油／台水・一年期 250 堂</p>
+      </div>
+
+      <nav class="nav" id="sidebarNav">
+        <button class="nav-btn active" data-view="dashboard">
+          <span>📊 學習總覽</span>
+          <span class="badge primary" id="navProgBadge">0/250</span>
+        </button>
+        <button class="nav-btn" data-view="lesson">
+          <span>📖 今日微課堂</span>
+          <span class="badge accent" id="navDayBadge">Day 1</span>
+        </button>
+        <button class="nav-btn" data-view="schedule">
+          <span>📅 250 堂年度課表</span>
+          <span class="badge" id="navWeekBadge">50週</span>
+        </button>
+        <button class="nav-btn" data-view="lab">
+          <span>🎬 熱力互動實驗室</span>
+          <span class="badge warning">6模組</span>
+        </button>
+        <button class="nav-btn" data-view="toolkit">
+          <span>🧮 蒸汽表＆內插工具</span>
+        </button>
+        <button class="nav-btn" data-view="essays">
+          <span>🏛️ 國營歷屆申論題庫</span>
+          <span class="badge primary" id="navEssayBadge">20題</span>
+        </button>
+        <button class="nav-btn" data-view="mistakes">
+          <span>📝 自動錯題本</span>
+          <span class="badge danger" id="navMistakeBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="mock">
+          <span>🏆 專B限時模擬考</span>
+          <span class="badge success">雙模式</span>
+        </button>
+      </nav>
+
+      <!-- 30-Minute 10-15-5 Study Timer -->
+      <div class="timer-card">
+        <div class="timer-label">⏱️ 10-15-5 微學習專注計時</div>
+        <div class="timer-phase" id="timerPhaseText">10m 觀念 → 15m 實戰 → 5m 防呆</div>
+        <div class="timer-display" id="timerDisplay">30:00</div>
+        <div class="timer-actions">
+          <button class="btn sm primary" id="timerToggle">開始</button>
+          <button class="btn sm" id="timerReset">重設</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="btn sm mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單">☰ 選單</button>
+          <h2 id="viewTitle">學習總覽</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn sm" id="voiceStopGlobalBtn" style="display:none;" title="停止目前語音朗讀">⏹️ 停止語音</button>
+          <button class="btn sm" id="exportProgressBtn" title="下載學習進度 JSON 備份檔">💾 匯出進度</button>
+          <button class="btn sm" id="importProgressBtn" title="從 JSON 備份檔還原學習進度">📥 匯入進度</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
+          <button class="btn sm" id="themeToggle">☀️ 淺色模式</button>
+        </div>
+      </div>
+
+      <!-- Global Live Voice Subtitle Banner -->
+      <div class="voice-banner" id="voiceBanner" style="display:none;">
+        <div class="voice-banner-left">
+          <span class="voice-pulse"></span>
+          <strong id="voiceBannerTitle">🔊 台灣中文語音導讀中</strong>
+        </div>
+        <div class="voice-subtitle" id="voiceSubtitleText">準備開始朗讀物理直覺...</div>
+        <div class="voice-controls">
+          <button class="btn xs" id="voiceRateBtn" title="切換語速">1.0x</button>
+          <button class="btn xs danger" id="voiceCloseBtn">停止</button>
+        </div>
+      </div>
+
+      <div id="viewRoot"></div>
+    </main>
+  </div>
+
+  <script src="data/updates_log.js?v=1"></script>
+  <script src="data/exam_bank.js?v=1"></script>
+  <script src="data/deep_lessons.js?v=1"></script>
+  <script src="data/curriculum.js?v=1"></script>
+  <script src="components/voice.js?v=1"></script>
+  <script src="components/steam_toolkit.js?v=1"></script>
+  <script src="components/simulators.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
